@@ -28,6 +28,20 @@
       </span>
     </p>
 
+    <BiodiversityAbundancePanel v-if="moduleKey === 'biodiversity_index'" />
+
+    <div v-if="moduleKey === 'plankton_survey'" class="link-panel" data-testid="abundance-link-panel">
+      <div>
+        <strong>物种丰度导入账</strong>
+        <p class="page-desc">
+          整份航次丰度表不再逐行手工登记，改走物种丰度导入账，按原文件行受理后再进入多样性评估。
+        </p>
+      </div>
+      <RouterLink class="btn primary" data-testid="open-abundance-import" to="/abundance-import">
+        打开物种丰度导入
+      </RouterLink>
+    </div>
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -103,6 +117,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import BiodiversityAbundancePanel from '@/components/BiodiversityAbundancePanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
